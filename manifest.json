@@ -6,7 +6,7 @@
   "author": "YoussofAshraf",
   "license": "MIT",
   "homepage": "https://github.com/YoussofAshraf/omarchy-themes-manager",
-  "description": "Pick, preview and install Omarchy themes from one panel. The Installed tab lists every theme on your machine with its screenshot, colour palette and source, and applies the one you choose with a single Apply. An optional live preview mode applies themes as you move through the list, and Esc brings your old theme back. The Browse tab shows the community catalog from omarchy.org/themes (about 480 themes) as a searchable card grid, and installs and applies any of them in one keystroke, without a terminal. It also checks git-installed themes for updates, updates them, and removes themes you no longer want. Admin prompts go through Omarchy's own polkit dialog, so the plugin never sees your password.",
+  "description": "Pick, preview and install Omarchy themes from one panel. Installed lists every theme with its screenshot, palette and source, and applies the one you choose with Apply (optional live preview, Esc to undo). Browse shows the omarchy.org/themes community catalog as a searchable card grid and installs any theme in one keystroke, no terminal needed. Also checks git themes for updates, updates and removes them. Admin prompts use Omarchy's polkit dialog; the plugin never sees your password.",
   "kinds": [
     "bar-widget",
     "panel"
