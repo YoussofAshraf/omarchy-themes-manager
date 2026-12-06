@@ -32,7 +32,7 @@ Item {
   property var manifest: null
   property bool opened: false
 
-  readonly property string pluginId: manifest && manifest.id ? String(manifest.id) : "io.github.youssofashraf.theme-manager"
+  readonly property string pluginId: manifest && manifest.id ? String(manifest.id) : "omarchy-themes-manager"
   readonly property string binDir: decodeURIComponent(Qt.resolvedUrl("bin").toString().replace(/^file:\/\//, ""))
   readonly property string homeDir: Quickshell.env("HOME")
 
@@ -365,7 +365,7 @@ Item {
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.namespace: "theme-manager"
+    WlrLayershell.namespace: "omarchy-themes-manager"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 

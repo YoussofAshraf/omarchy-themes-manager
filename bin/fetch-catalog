@@ -5,7 +5,7 @@
 # Runs only when the Browse tab is opened or refreshed.
 set -uo pipefail
 
-cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-theme-manager"
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-themes-manager"
 cache="$cache_dir/catalog.json"
 mkdir -p "$cache_dir"
 
@@ -15,7 +15,7 @@ fi
 
 tmp=$(mktemp) || exit 1
 trap 'rm -f "$tmp" "$tmp.json"' EXIT
-if ! curl -fsSL --proto '=https' --max-time 20 --max-filesize 5000000 -A "omarchy-theme-manager" \
+if ! curl -fsSL --proto '=https' --max-time 20 --max-filesize 5000000 -A "omarchy-themes-manager" \
     https://omarchy.org/themes/ -o "$tmp"; then
   # Offline: serve a stale cache rather than nothing.
   [[ -s $cache ]] && { cat "$cache"; exit 0; }

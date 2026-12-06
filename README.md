@@ -35,14 +35,14 @@ Left click the palette icon in the bar opens the panel, middle click opens Brows
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/YoussofAshraf/omarchy-theme-manager
-omarchy bar put io.github.youssofashraf.theme-manager --section right
+omarchy plugin add https://github.com/YoussofAshraf/omarchy-themes-manager
+omarchy bar put omarchy-themes-manager --section right
 ```
 
 ## Remove
 
 ```bash
-omarchy plugin remove io.github.youssofashraf.theme-manager
+omarchy plugin remove omarchy-themes-manager
 ```
 
 Removing the plugin leaves all your themes untouched.
@@ -57,7 +57,7 @@ Everything goes through Omarchy's own commands, so the plugin behaves exactly li
 | Remove | `omarchy-theme-remove <theme>` |
 | Install | `bin/install-theme`: only https GitHub, GitLab or Codeberg URLs, then `omarchy-theme-install <url>` |
 | List | `bin/list-themes` reads `omarchy-theme-list` and each theme's `colors.toml` |
-| Catalog | `bin/fetch-catalog` downloads omarchy.org/themes and caches it for a day in `~/.cache/omarchy-theme-manager` |
+| Catalog | `bin/fetch-catalog` downloads omarchy.org/themes and caches it for a day in `~/.cache/omarchy-themes-manager` |
 | Check updates | `bin/check-updates` runs `git fetch` in each git-installed theme |
 | Update | `bin/update-theme` runs `git pull --ff-only`, then re-applies the theme if it is active |
 

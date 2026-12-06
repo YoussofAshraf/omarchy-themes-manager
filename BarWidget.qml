@@ -10,11 +10,11 @@ import "Model.js" as Model
 // Omarchy's own theme switcher.
 BarWidget {
   id: root
-  moduleName: "io.github.youssofashraf.theme-manager"
+  moduleName: "omarchy-themes-manager"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
-  readonly property string pluginId: "io.github.youssofashraf.theme-manager"
+  readonly property string pluginId: "omarchy-themes-manager"
   property string currentSlug: ""
 
   Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
