@@ -1,4 +1,4 @@
-# Theme Picker & Installer for Omarchy
+# Omarchy Theme Installer
 
 Pick, preview and install Omarchy themes from one panel in the bar, laid out like the Plugin Manager.
 
@@ -12,7 +12,7 @@ Pick, preview and install Omarchy themes from one panel in the bar, laid out lik
 
 **Browse** is the community catalog from [omarchy.org/themes](https://omarchy.org/themes/) (about 480 themes) as a card grid with screenshots. Press Enter, or click Install, to install and apply a theme right in the panel.
 
-When changing a theme needs admin rights (Omarchy's browser colour policy), Omarchy's own polkit prompt asks for your password and says that Theme Picker & Installer is asking. The plugin never sees the password.
+When changing a theme needs admin rights (Omarchy's browser colour policy), Omarchy's own polkit prompt asks for your password and says that Omarchy Theme Installer is asking. The plugin never sees the password.
 
 | Key | Installed | Browse |
 |---|---|---|
@@ -30,7 +30,7 @@ When changing a theme needs admin rights (Omarchy's browser colour policy), Omar
 
 Left click the palette icon in the bar opens the panel, middle click opens Browse, and right click opens Omarchy's theme switcher.
 
-![Theme Picker & Installer](preview.png)
+![Omarchy Theme Installer](preview.png)
 
 ## Install
 

@@ -8,7 +8,7 @@ import qs.Commons as OmarchyTheme
 import qs.Ui
 import "Model.js" as Model
 
-// Theme Picker & Installer panel: a full-size overlay in the shape of the Plugin
+// Omarchy Theme Installer panel: a full-size overlay in the shape of the Plugin
 // Manager, with two tabs.
 //
 //   Installed  every theme on this machine, a list beside a details pane.

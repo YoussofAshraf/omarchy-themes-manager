@@ -14,7 +14,7 @@ for f in "$USER_THEMES/$slug/chromium.theme" "$STOCK_THEMES/$slug/chromium.theme
   if [[ $(<"$f") =~ ^[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*$ ]]; then
     hex=$(printf '%02x%02x%02x' "$((10#${BASH_REMATCH[1]}))" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))")
     omarchy-shell -q omarchy.polkit expect "/usr/bin/omarchy-theme-set-browser-policy $hex" \
-      "Theme Picker & Installer needs to set your browser's theme colour"
+      "Omarchy Theme Installer needs to set your browser's theme colour"
   fi
   break
 done

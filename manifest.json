@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "omarchy-themes-manager",
-  "name": "Theme Picker & Installer",
+  "name": "Omarchy Theme Installer",
   "version": "1.0.0",
   "author": "YoussofAshraf",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "panel": "ThemeManagerPanel.qml"
   },
   "barWidget": {
-    "displayName": "Theme Picker & Installer",
+    "displayName": "Omarchy Theme Installer",
     "description": "Click to pick and apply installed themes; middle click to browse and install community themes; right click for Omarchy's theme switcher",
     "category": "Appearance",
     "aliases": [
