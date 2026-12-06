@@ -12,8 +12,9 @@ import "Model.js" as Model
 // Manager, with two tabs.
 //
 //   Installed  every theme on this machine, a list beside a details pane.
-//              With live preview on, moving the selection applies that theme
-//              on the fly; Enter keeps it, Esc goes back to the one you had.
+//              Selecting a theme only shows it; Apply (or Enter) applies it.
+//              Live preview (P) is opt-in per visit: moving the selection
+//              then applies themes on the fly and Esc goes back.
 //   Browse     the community catalog from omarchy.org/themes as a card grid;
 //              Enter installs and applies the selected theme in place.
 //
@@ -65,7 +66,7 @@ Item {
   property int browseIndex: 0
 
   // Live preview
-  property bool livePreview: true
+  property bool livePreview: false
   property string originalSlug: ""     // what Esc goes back to
   property string pendingApply: ""     // newest apply waiting for the running one
   property string pendingKind: ""
@@ -101,6 +102,8 @@ Item {
     originalSlug = currentSlug
     selectedSlug = currentSlug
     confirmSlug = ""
+    // Themes change only on Apply/Enter; P turns live preview on for this visit.
+    livePreview = false
     opened = true
     refreshThemes()
     if (activeTab === "browse") loadCatalog(false)

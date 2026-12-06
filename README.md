@@ -4,7 +4,8 @@ Pick, preview and install Omarchy themes from one panel in the bar, laid out lik
 
 **Installed** lists every theme on the machine beside a details pane with its screenshot, palette, source and folder.
 
-- **Live preview**: move through the list and each theme is applied on the fly. Press Enter to keep one, or Esc to go back to the theme you had.
+- **Apply** the selected theme with the Apply button or Enter. Selecting a theme only shows its details, so you can browse, remove or update without changing your desktop.
+- **Live preview** (optional, press P): move through the list and each theme is applied on the fly. Press Enter to keep one, or Esc to go back to the theme you had. It switches off again when you close the panel.
 - **Check for updates** on git-installed themes, then **update** them
 - **Remove** themes you installed. Built-in themes and the active theme are protected, and removal asks you to press again.
 - **Open** a theme's repository or folder
@@ -16,10 +17,10 @@ When changing a theme needs admin rights (Omarchy's browser colour policy), Omar
 | Key | Installed | Browse |
 |---|---|---|
 | `1` / `2` | switch tab | switch tab |
-| `↑ ↓` / `j k` | select (and preview) | move |
+| `↑ ↓` / `j k` | select | move |
 | `← →` / `h l` | | move |
-| `Enter` | keep / apply | install & apply |
-| `P` | toggle live preview | |
+| `Enter` | apply | install & apply |
+| `P` | live preview on/off (off each time you open) | |
 | `U` / `C` | update / check updates | |
 | `Del` | remove (press twice) | |
 | `S` / `M` | source / mode filter | sort |
