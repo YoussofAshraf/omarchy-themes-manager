@@ -1,11 +1,22 @@
 #!/bin/bash
 # Installs and applies a theme from the catalog with omarchy-theme-install.
-# Only https URLs on GitHub, GitLab or Codeberg are accepted.
+# Only https URLs on GitHub, GitLab or Codeberg are accepted, and an existing
+# theme folder is never replaced: omarchy-theme-install deletes a folder with
+# the same name before cloning, which would destroy a theme the user made.
 set -uo pipefail
+source "$(dirname "$0")/_rules.sh"
 export GIT_TERMINAL_PROMPT=0
 
 url=${1:-}
 if ! [[ $url =~ ^https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
-  echo "Not a supported theme repository URL" >&2; exit 2
+  fail 2 "Not a supported theme repository URL"
 fi
-exec omarchy-theme-install "$url"
+
+# The folder name omarchy-theme-install will use (same derivation as its own).
+name=$(basename -- "$url" .git | sed -E 's/^omarchy-//; s/-theme$//' | tr '[:upper:]' '[:lower:]')
+[[ -z $name || $name == .* || $name == -* ]] && fail 2 "This repository does not give a usable theme name"
+if [[ -e $USER_THEMES/$name || -L $USER_THEMES/$name ]]; then
+  fail 3 "A theme named '$name' is already installed; remove it first to reinstall"
+fi
+
+omarchy-theme-install "$url" || fail 6 "Could not download or apply '$name'; check your connection and the repository"

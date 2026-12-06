@@ -110,3 +110,13 @@ test("errorLine strips colour codes and keeps the last line", () => {
   assert.strictEqual(M.errorLine("warn\n  \u001b[31mfatal: nope\u001b[0m \n"), "fatal: nope")
   assert.strictEqual(M.errorLine("x".repeat(300)).length, 158)
 })
+
+test("exit codes map to the business-rule messages", () => {
+  assert.strictEqual(M.errorKey(2), "err.invalid")
+  assert.strictEqual(M.errorKey(3), "err.conflict")
+  assert.strictEqual(M.errorKey(4), "err.notFound")
+  assert.strictEqual(M.errorKey(5), "err.protected")
+  assert.strictEqual(M.errorKey(6), "err.failed")
+  assert.strictEqual(M.errorKey(1), "err.unknown")
+  assert.strictEqual(M.errorKey(137), "err.unknown")
+})

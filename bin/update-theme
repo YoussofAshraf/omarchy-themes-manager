@@ -2,22 +2,20 @@
 # Fast-forwards one git-installed theme, or every one with --all, and
 # re-applies the active theme if it was among them so the change shows.
 set -uo pipefail
+source "$(dirname "$0")/_rules.sh"
 export GIT_TERMINAL_PROMPT=0
 
-user_dir="$HOME/.config/omarchy/themes"
 current=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)
 
 if [[ ${1:-} == --all ]]; then
   mapfile -t dirs < <(omarchy-theme-extras 2>/dev/null)
 else
   slug=${1:-}
-  if [[ -z $slug || $slug == .* || $slug == */* || $slug == -* ]]; then
-    echo "Invalid theme name" >&2; exit 2
-  fi
-  dir="$user_dir/$slug"
-  if [[ -L $dir || ! -d $dir/.git ]]; then
-    echo "$slug was not installed from git" >&2; exit 2
-  fi
+  require_slug "$slug"
+  require_exists "$slug"
+  dir="$USER_THEMES/$slug"
+  [[ -L $dir ]] && fail 5 "'$slug' is a linked working copy; update it yourself"
+  [[ -d $dir/.git ]] || fail 5 "'$slug' was not installed from git, so there is nothing to update"
   dirs=("$dir")
 fi
 
@@ -26,7 +24,7 @@ reapply=0
 for dir in "${dirs[@]}"; do
   before=$(git -C "$dir" rev-parse HEAD 2>/dev/null)
   if ! timeout 60 git -C "$dir" pull --ff-only --quiet; then
-    echo "Could not update ${dir##*/}" >&2; status=1; continue
+    echo "Could not update ${dir##*/}" >&2; status=6; continue
   fi
   after=$(git -C "$dir" rev-parse HEAD 2>/dev/null)
   [[ ${dir##*/} == "$current" && $before != "$after" ]] && reapply=1

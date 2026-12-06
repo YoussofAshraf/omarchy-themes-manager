@@ -7,15 +7,17 @@ set -uo pipefail
 
 cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-themes-manager"
 cache="$cache_dir/catalog.json"
-mkdir -p "$cache_dir"
+mkdir -p -m 700 "$cache_dir"
 
 if [[ ${1:-} != --force && -s $cache ]] && [[ -n $(find "$cache" -mmin -1440 2>/dev/null) ]]; then
   cat "$cache"; exit 0
 fi
 
-tmp=$(mktemp) || exit 1
-trap 'rm -f "$tmp" "$tmp.json"' EXIT
-if ! curl -fsSL --proto '=https' --max-time 20 --max-filesize 5000000 -A "omarchy-themes-manager" \
+# Temporary files live in the plugin's own cache folder, not a shared /tmp.
+tmp=$(mktemp -p "$cache_dir" .page.XXXXXX) || exit 1
+parsed=$(mktemp -p "$cache_dir" .catalog.XXXXXX) || exit 1
+trap 'rm -f "$tmp" "$parsed"' EXIT
+if ! curl -fsSL --proto '=https' --proto-redir '=https' --max-redirs 3 --max-time 20 --max-filesize 5000000 -A "omarchy-themes-manager" \
     https://omarchy.org/themes/ -o "$tmp"; then
   # Offline: serve a stale cache rather than nothing.
   [[ -s $cache ]] && { cat "$cache"; exit 0; }
@@ -25,11 +27,11 @@ fi
 grep -oE '<a href="https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/?"[^>]*><img src="/assets/themes/[A-Za-z0-9._-]+\.(webp|png|jpg)" alt="[^"<>]{1,80} theme screenshot"' "$tmp" |
   sed -E 's/^<a href="([^"]+)".*src="([^"]+)" alt="(.+) theme screenshot"$/\3\t\1\thttps:\/\/omarchy.org\2/' |
   head -2000 |
-  jq -R -s -c 'split("\n") | map(select(length > 0) | split("\t") | {name: .[0], repo: (.[1] | sub("/$"; "")), preview: .[2]})' > "$tmp.json"
+  jq -R -s -c 'split("\n") | map(select(length > 0) | split("\t") | {name: .[0], repo: (.[1] | sub("/$"; "")), preview: .[2]})' > "$parsed"
 
-if [[ $(jq 'length' "$tmp.json" 2>/dev/null || echo 0) -lt 1 ]]; then
+if [[ $(jq 'length' "$parsed" 2>/dev/null || echo 0) -lt 1 ]]; then
   [[ -s $cache ]] && { cat "$cache"; exit 0; }
   echo "The catalog page changed shape; no themes found" >&2; exit 1
 fi
-mv "$tmp.json" "$cache"
+mv "$parsed" "$cache"
 cat "$cache"

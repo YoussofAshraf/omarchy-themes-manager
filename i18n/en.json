@@ -1,9 +1,18 @@
 {
   "tooltip": "Theme Picker & Installer — %1",
   "title": "Themes",
-  "summary.installed": { "one": "%1 installed", "other": "%1 installed" },
-  "summary.catalog": { "one": "%1 in catalog", "other": "%1 in catalog" },
-  "summary.updates": { "one": "%1 to update", "other": "%1 to update" },
+  "summary.installed": {
+    "one": "%1 installed",
+    "other": "%1 installed"
+  },
+  "summary.catalog": {
+    "one": "%1 in catalog",
+    "other": "%1 in catalog"
+  },
+  "summary.updates": {
+    "one": "%1 to update",
+    "other": "%1 to update"
+  },
   "summary.showing": "showing %1 of %2",
   "tab.installed": "Installed",
   "tab.browse": "Browse",
@@ -41,7 +50,7 @@
   "installed": "installed",
   "update": "Update",
   "remove": "Remove",
-  "confirmRemove": "Press again to remove",
+  "confirmRemove": "Press again to delete permanently",
   "checkUpdates": "Check updates",
   "openRepo": "Open repository",
   "openFolder": "Open folder",
@@ -52,8 +61,14 @@
   "info.folder": "Folder",
   "info.repo": "Repository",
   "info.updates": "Updates",
-  "behind": { "one": "%1 new commit", "other": "%1 new commits" },
-  "updatesFound": { "one": "%1 theme has updates", "other": "%1 themes have updates" },
+  "behind": {
+    "one": "%1 new commit",
+    "other": "%1 new commits"
+  },
+  "updatesFound": {
+    "one": "%1 theme has updates",
+    "other": "%1 themes have updates"
+  },
   "upToDate": "All git themes are up to date",
   "upToDateOne": "Up to date",
   "checkFailed": "Couldn't check",
@@ -74,5 +89,11 @@
   "done.remove": "Removed %1",
   "done.update": "Updated %1",
   "done.updateAll": "Git themes updated",
-  "failed": "Failed: %1"
+  "preview.password": "Live preview on. Admin rights may be needed for each theme, so you may get a password prompt every time the selection moves. Turn it off with P if that happens.",
+  "err.invalid": "Not allowed:",
+  "err.conflict": "Can't do that yet:",
+  "err.notFound": "Not found:",
+  "err.protected": "Protected:",
+  "err.failed": "Something went wrong:",
+  "err.unknown": "Something went wrong."
 }

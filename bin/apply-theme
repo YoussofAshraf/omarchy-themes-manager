@@ -3,15 +3,13 @@
 # needs root; when that asks, Omarchy's own polkit prompt appears, and this
 # tells it why first. The password never passes through this plugin.
 set -uo pipefail
+source "$(dirname "$0")/_rules.sh"
 
 slug=${1:-}
-if [[ -z $slug || $slug == .* || $slug == -* || $slug == */* ]]; then
-  echo "Invalid theme name" >&2; exit 2
-fi
+require_slug "$slug"
+require_exists "$slug"
 
-user="$HOME/.config/omarchy/themes/$slug"
-stock="${OMARCHY_PATH:-/usr/share/omarchy}/themes/$slug"
-for f in "$user/chromium.theme" "$stock/chromium.theme"; do
+for f in "$USER_THEMES/$slug/chromium.theme" "$STOCK_THEMES/$slug/chromium.theme"; do
   [[ -f $f ]] || continue
   if [[ $(<"$f") =~ ^[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*$ ]]; then
     hex=$(printf '%02x%02x%02x' "$((10#${BASH_REMATCH[1]}))" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))")
@@ -21,4 +19,4 @@ for f in "$user/chromium.theme" "$stock/chromium.theme"; do
   break
 done
 
-exec omarchy-theme-set "$slug"
+omarchy-theme-set "$slug" || fail 6 "Omarchy could not apply '$slug'"

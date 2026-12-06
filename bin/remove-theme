@@ -1,0 +1,16 @@
+#!/bin/bash
+# Removes one theme the user installed, through omarchy-theme-remove, after
+# checking the rules the panel also shows: never the active theme, never a
+# built-in one, never a linked working copy, and only what is really there.
+set -uo pipefail
+source "$(dirname "$0")/_rules.sh"
+
+slug=${1:-}
+require_slug "$slug"
+require_exists "$slug"
+[[ $slug == "$(current_theme)" ]] && fail 3 "'$slug' is the active theme; apply another theme first"
+[[ -L $USER_THEMES/$slug ]] && fail 5 "'$slug' is a linked working copy; remove the link yourself"
+[[ -d $USER_THEMES/$slug ]] || fail 5 "'$slug' is a built-in theme and cannot be removed"
+[[ -d $STOCK_THEMES/$slug ]] && fail 5 "'$slug' customizes a built-in theme; removing it is not offered here"
+
+omarchy-theme-remove "$slug" >/dev/null || fail 6 "Omarchy could not remove '$slug'"

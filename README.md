@@ -53,8 +53,8 @@ Everything goes through Omarchy's own commands, so the plugin behaves exactly li
 
 | Action | Command |
 |---|---|
-| Apply / preview | `bin/apply-theme`: tells the polkit prompt why, then `omarchy-theme-set <theme>` |
-| Remove | `omarchy-theme-remove <theme>` |
+| Apply / preview | `bin/apply-theme`: checks the theme exists, tells the polkit prompt why, then `omarchy-theme-set <theme>` |
+| Remove | `bin/remove-theme`: checks the rules below, then `omarchy-theme-remove <theme>` |
 | Install | `bin/install-theme`: only https GitHub, GitLab or Codeberg URLs, then `omarchy-theme-install <url>` |
 | List | `bin/list-themes` reads `omarchy-theme-list` and each theme's `colors.toml` |
 | Catalog | `bin/fetch-catalog` downloads omarchy.org/themes and caches it for a day in `~/.cache/omarchy-themes-manager` |
@@ -65,6 +65,18 @@ Theme names and URLs are passed as single arguments, never through a shell. All 
 
 **Network:** the plugin goes online only when you ask it to. Opening the Browse tab fetches the catalog page from omarchy.org (cached for a day) and loads card screenshots from omarchy.org. **Check updates** runs `git fetch`, and **Install** and **Update** run git.
 
+## Security
+
+Like every Omarchy shell plugin, this one runs unsandboxed inside the shell. Here is what it can do and how each part is limited:
+
+- **Installing themes clones third-party git repositories** listed on omarchy.org/themes. Only `https://` URLs on GitHub, GitLab or Codeberg are accepted. Installation goes through Omarchy's own `omarchy-theme-install`, and `omarchy-theme-set` refuses to stage the files from a git-installed theme that could run code (`.lua`, terminal configs, VS Code extensions). A theme you install is still someone else's work, so install themes you trust.
+- **An existing theme is never overwritten.** `omarchy-theme-install` deletes a folder with the same name before cloning, so `bin/install-theme` refuses to install when that folder already exists.
+- **Removing a theme deletes its folder permanently**, including a local theme you made yourself. Built-in themes and the active theme can't be removed, and removal needs a second press.
+- **Admin rights** are needed only for Omarchy's browser colour policy. They are requested through Omarchy's polkit prompt, which names this plugin; the plugin never reads or stores a password. If applying a theme needs a password on your machine, turning on live preview warns that every move may ask for it.
+- **Network**: the catalog page is fetched over https only (redirects included), size- and time-limited, parsed against a fixed pattern, and cached in `~/.cache/omarchy-themes-manager` (mode 700). Card screenshots load from omarchy.org only. Nothing runs in the background.
+- **Rules are enforced by the scripts, not only the buttons.** Every helper checks its input against shared rules in `bin/_rules.sh` and exits with a clear code the panel turns into a message: `2` invalid input, `3` conflict (the theme is active or already installed), `4` not found, `5` protected (built-in, customized built-in or linked theme), `6` network or git failure. Refused actions never reach Omarchy's commands; `tests/rules.test.sh` checks each rule.
+- **Text** from theme folders, the catalog page and command output is always shown as plain text, and theme names and URLs are passed to commands as single arguments, never through a shell.
+
 ## Dependencies
 
 Omarchy (with the shell plugin system), `git`, `jq` and `curl`, all on a stock Omarchy install. Card screenshots need `qt6-imageformats` for WebP.
@@ -73,6 +85,8 @@ Omarchy (with the shell plugin system), `git`, `jq` and `curl`, all on a stock O
 
 ```bash
 node --test tests/
+tests/rules.test.sh
+tests/install-theme.test.sh
 ```
 
 ## License

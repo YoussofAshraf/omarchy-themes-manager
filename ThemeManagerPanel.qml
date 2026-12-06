@@ -208,6 +208,12 @@ Item {
     livePreview = !livePreview
     if (!livePreview && previewing) requestApply(originalSlug, "revert")
     toast.show(livePreview ? strings.t("preview.on") : strings.t("preview.off"), false)
+    // Where applying a theme asks for a password, live preview would ask on
+    // every move: say so rather than train anyone to type it into dialogs.
+    if (livePreview && !passwordCheck.running) {
+      passwordCheck.command = [binDir + "/preview-needs-password"]
+      passwordCheck.running = true
+    }
   }
 
   function removeSelected() {
@@ -215,7 +221,7 @@ Item {
     if (!Model.canRemove(t, currentSlug) || t.slug === originalSlug) return
     if (confirmSlug !== t.slug) { confirmSlug = t.slug; confirmTimer.restart(); return }
     confirmSlug = ""
-    runAction("remove", t.slug, ["omarchy-theme-remove", t.slug])
+    runAction("remove", t.slug, [binDir + "/remove-theme", t.slug])
   }
 
   function updateSelected() {
@@ -314,6 +320,13 @@ Item {
   Process { id: folderProc }
 
   Process {
+    id: passwordCheck
+    onExited: function(exitCode) {
+      if (exitCode === 0 && root.livePreview) toast.show(strings.t("preview.password"), true)
+    }
+  }
+
+  Process {
     id: actionProc
     stdout: StdioCollector {
       waitForEnd: true
@@ -330,7 +343,9 @@ Item {
       root.busyKind = ""
       root.busySlug = ""
       if (exitCode !== 0) {
-        toast.show(strings.t("failed").arg(root.actionErr !== "" ? root.actionErr : ("exit " + exitCode)), true)
+        // The helpers' exit codes are business rules (bin/_rules.sh); the
+        // heading names the rule, stderr says which theme and why.
+        toast.show(strings.t(Model.errorKey(exitCode)) + (root.actionErr !== "" ? " " + root.actionErr : ""), true)
       } else if (kind === "check") {
         toast.show(root.pendingUpdates === 0 ? strings.t("upToDate")
           : strings.tn("updatesFound", root.pendingUpdates).arg(OmarchyTheme.I18n.formatNumber(root.pendingUpdates)), false)
@@ -1089,7 +1104,7 @@ Item {
           opacity: shown ? 1 : 0
           scale: shown ? 1 : 0.97
           visible: opacity > 0
-          Behavior on opacity { NumberAnimation { duration: Style.duration(shown ? 180 : 120); easing.type: Easing.OutCubic } }
+          Behavior on opacity { NumberAnimation { duration: Style.duration(toast.shown ? 180 : 120); easing.type: Easing.OutCubic } }
           Behavior on scale { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
           Timer { id: toastTimer; interval: 4000; onTriggered: toast.shown = false }
           PlainText {

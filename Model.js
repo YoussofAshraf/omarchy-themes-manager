@@ -204,6 +204,12 @@ function indexOfSlug(list, slug) {
   return -1
 }
 
+// Exit codes shared by bin/ (see bin/_rules.sh) -> the message heading.
+var ERROR_KEYS = { 2: "err.invalid", 3: "err.conflict", 4: "err.notFound", 5: "err.protected", 6: "err.failed" }
+function errorKey(exitCode) {
+  return ERROR_KEYS[exitCode] || "err.unknown"
+}
+
 // Short, single-line error text from a command's stderr.
 function errorLine(text) {
   var lines = String(text || "").split(/\r?\n/).map(function(l) { return l.replace(/\u001b\[[0-9;]*m/g, "").trim() }).filter(function(l) { return l !== "" })
@@ -217,5 +223,5 @@ if (typeof module !== "undefined") {
     pendingCount: pendingCount, errorLine: errorLine, webRepoUrl: webRepoUrl, installSlugFromRepo: installSlugFromRepo,
     decodeEntities: decodeEntities, filterInstalled: filterInstalled, filterCatalog: filterCatalog,
     installedIndex: installedIndex, installedFor: installedFor, nextOf: nextOf, indexOfSlug: indexOfSlug,
-    matchesQuery: matchesQuery, MAX_THEMES: MAX_THEMES }
+    matchesQuery: matchesQuery, errorKey: errorKey, MAX_THEMES: MAX_THEMES }
 }
