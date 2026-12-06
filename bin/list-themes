@@ -1,0 +1,48 @@
+#!/bin/bash
+# Prints every theme `omarchy theme list` offers as one JSON array:
+#   [{"slug","kind","mode","dir","preview","repo","colors":{...}}]
+# kind: builtin | customized (a user overlay on a built-in) | git | local | linked
+# Read-only: it never changes a theme.
+set -uo pipefail
+
+user_dir="$HOME/.config/omarchy/themes"
+stock_dir="${OMARCHY_PATH:-/usr/share/omarchy}/themes"
+keys='background|foreground|accent|red|yellow|green|cyan|blue|magenta'
+
+colors_json() {
+  local file=$1
+  [[ -f $file ]] || { echo '{}'; return; }
+  # Only `key = "#rrggbb"` lines are kept; anything else in the file is ignored.
+  sed -nE "s/^($keys)[[:space:]]*=[[:space:]]*\"(#[0-9a-fA-F]{6})\".*/\1\t\2/p" "$file" |
+    jq -R -s 'split("\n") | map(select(length > 0) | split("\t") | {(.[0]): .[1]}) | add // {}'
+}
+
+first_image() {
+  local d
+  for d in "$@"; do
+    [[ -f $d/preview.png ]] && { echo "$d/preview.png"; return; }
+  done
+  for d in "$@"; do
+    [[ -d $d/backgrounds ]] || continue
+    find -L "$d/backgrounds" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null | sort | head -1 | grep . && return
+  done
+  echo ""
+}
+
+omarchy-theme-list --folders | while IFS= read -r slug; do
+  [[ -n $slug && $slug != .* && $slug != */* ]] || continue
+  user="$user_dir/$slug"; stock="$stock_dir/$slug"; repo=""
+  if [[ -L $user ]]; then kind=linked
+  elif [[ -d $user && -d $user/.git ]]; then kind=git; repo=$(git -C "$user" remote get-url origin 2>/dev/null || true)
+  elif [[ -d $user && -d $stock ]]; then kind=customized
+  elif [[ -d $user ]]; then kind=local
+  else kind=builtin
+  fi
+  if [[ -d $user ]]; then dir=$user; else dir=$stock; fi
+  if [[ -f $user/colors.toml ]]; then cfile=$user/colors.toml; else cfile=$stock/colors.toml; fi
+  mode=$(sed -nE 's/^mode[[:space:]]*=[[:space:]]*"(dark|light)".*/\1/p' "$cfile" 2>/dev/null | head -1)
+  [[ -z $mode && -f $user/light.mode || -z $mode && -f $stock/light.mode ]] && mode=light
+  jq -n -c --arg slug "$slug" --arg kind "$kind" --arg mode "${mode:-dark}" --arg dir "$dir" --arg repo "$repo" \
+    --arg preview "$(first_image "$user" "$stock")" --argjson colors "$(colors_json "$cfile")" \
+    '{slug: $slug, kind: $kind, mode: $mode, dir: $dir, preview: $preview, repo: $repo, colors: $colors}'
+done | jq -s -c '.'

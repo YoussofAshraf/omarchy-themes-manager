@@ -1,0 +1,11 @@
+#!/bin/bash
+# Installs and applies a theme from the catalog with omarchy-theme-install.
+# Only https URLs on GitHub, GitLab or Codeberg are accepted.
+set -uo pipefail
+export GIT_TERMINAL_PROMPT=0
+
+url=${1:-}
+if ! [[ $url =~ ^https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
+  echo "Not a supported theme repository URL" >&2; exit 2
+fi
+exec omarchy-theme-install "$url"

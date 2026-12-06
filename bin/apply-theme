@@ -1,0 +1,24 @@
+#!/bin/bash
+# Applies one theme with omarchy-theme-set. Setting the browser colour policy
+# needs root; when that asks, Omarchy's own polkit prompt appears, and this
+# tells it why first. The password never passes through this plugin.
+set -uo pipefail
+
+slug=${1:-}
+if [[ -z $slug || $slug == .* || $slug == -* || $slug == */* ]]; then
+  echo "Invalid theme name" >&2; exit 2
+fi
+
+user="$HOME/.config/omarchy/themes/$slug"
+stock="${OMARCHY_PATH:-/usr/share/omarchy}/themes/$slug"
+for f in "$user/chromium.theme" "$stock/chromium.theme"; do
+  [[ -f $f ]] || continue
+  if [[ $(<"$f") =~ ^[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*,[[:space:]]*([0-9]{1,3})[[:space:]]*$ ]]; then
+    hex=$(printf '%02x%02x%02x' "$((10#${BASH_REMATCH[1]}))" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))")
+    omarchy-shell -q omarchy.polkit expect "/usr/bin/omarchy-theme-set-browser-policy $hex" \
+      "Theme Manager needs to set your browser's theme colour"
+  fi
+  break
+done
+
+exec omarchy-theme-set "$slug"

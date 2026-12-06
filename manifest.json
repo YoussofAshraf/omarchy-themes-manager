@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.youssofashraf.theme-manager",
+  "name": "Theme Manager",
+  "version": "1.0.0",
+  "author": "YoussofAshraf",
+  "license": "MIT",
+  "homepage": "https://github.com/YoussofAshraf/omarchy-theme-manager",
+  "description": "Manage Omarchy themes from the bar: preview installed themes live as you browse them, browse and install community themes from omarchy.org, and update or remove git themes.",
+  "kinds": [
+    "bar-widget",
+    "panel"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "barWidget": "BarWidget.qml",
+    "panel": "ThemeManagerPanel.qml"
+  },
+  "barWidget": {
+    "displayName": "Theme Manager",
+    "description": "Click to manage themes; middle click to browse the catalog; right click for Omarchy's theme switcher",
+    "category": "Appearance",
+    "aliases": [
+      "themes",
+      "theme",
+      "palette",
+      "colors"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

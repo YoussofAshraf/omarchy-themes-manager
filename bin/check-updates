@@ -1,0 +1,15 @@
+#!/bin/bash
+# Fetches each git-installed theme and prints {"<slug>": <commits behind>} as JSON.
+# Network use happens only when the user presses "Check for updates".
+set -uo pipefail
+export GIT_TERMINAL_PROMPT=0
+
+mapfile -t themes < <(omarchy-theme-extras 2>/dev/null)
+for dir in "${themes[@]}"; do
+  slug=${dir##*/}
+  behind=-1
+  if timeout 30 git -C "$dir" fetch --quiet 2>/dev/null; then
+    behind=$(git -C "$dir" rev-list --count 'HEAD..@{upstream}' 2>/dev/null || echo -1)
+  fi
+  jq -n -c --arg slug "$slug" --argjson behind "$behind" '{($slug): $behind}'
+done | jq -s -c 'add // {}'
