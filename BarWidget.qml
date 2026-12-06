@@ -5,7 +5,7 @@ import qs.Commons
 import qs.Ui
 import "Model.js" as Model
 
-// The bar end of Theme Manager: a palette icon. Left click opens the panel
+// The bar end of Theme Picker & Installer: a palette icon. Left click opens the panel
 // (ThemeManagerPanel.qml) on the Installed tab, middle click on Browse, right click opens
 // Omarchy's own theme switcher.
 BarWidget {

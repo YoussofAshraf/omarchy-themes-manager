@@ -29,7 +29,7 @@ When changing a theme needs admin rights (Omarchy's browser colour policy), Omar
 
 Left click the palette icon in the bar opens the panel, middle click opens Browse, and right click opens Omarchy's theme switcher.
 
-![Theme Manager](preview.png)
+![Theme Picker & Installer](preview.png)
 
 ## Install
 
