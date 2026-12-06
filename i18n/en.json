@@ -1,5 +1,5 @@
 {
-  "tooltip": "Themes — %1",
+  "tooltip": "Theme Picker & Installer — %1",
   "title": "Themes",
   "summary.installed": { "one": "%1 installed", "other": "%1 installed" },
   "summary.catalog": { "one": "%1 in catalog", "other": "%1 in catalog" },
